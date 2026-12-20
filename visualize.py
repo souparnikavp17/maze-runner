@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from maze_env import MazeEnv
 
+np.random.seed(0)
 env = MazeEnv()
 Q = np.load("q_table.npy")
 log = np.load("training_log.npz")
@@ -54,15 +55,15 @@ plt.show()
 # --- 2. Learning curves ---
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 
-axes[0].plot(moving_average(log["rewards"]))
+axes[0].plot(np.arange(50, len(log["steps"])+1), moving_average(log["rewards"]))
 axes[0].set_title("Reward per episode (moving avg)")
 axes[0].set_xlabel("Episode")
 
-axes[1].plot(moving_average(log["steps"]))
+axes[1].plot(np.arange(50, len(log["steps"])+1), moving_average(log["steps"]))
 axes[1].set_title("Steps per episode (moving avg)")
 axes[1].set_xlabel("Episode")
 
-axes[2].plot(moving_average(log["success"]))
+axes[2].plot(np.arange(50, len(log["steps"])+1), moving_average(log["success"]))
 axes[2].set_title("Success rate (moving avg)")
 axes[2].set_xlabel("Episode")
 

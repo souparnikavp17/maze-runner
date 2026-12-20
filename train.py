@@ -1,6 +1,7 @@
 import numpy as np
 from maze_env import MazeEnv
 
+np.random.seed(0)
 env = MazeEnv()
 
 # hyperparameters (starting values, you'll tune these later)

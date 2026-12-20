@@ -54,7 +54,8 @@ def run_experiment(name, configs, seeds=(0, 1, 2, 3, 4)):
             all_success.append(success)
             final_steps.append(path_len if path_len else np.nan)
         mean_success = np.mean(all_success, axis=0)
-        plt.plot(moving_average(mean_success), label=label)
+        print(f"First 100 success: {mean_success[:100].mean():.1%}")
+        plt.plot(np.arange(50, len(mean_success)+1), moving_average(mean_success), label=label)
         print(f"{label:25s} | greedy path length (avg): {np.nanmean(final_steps):.1f} "
               f"| solved in {np.sum(~np.isnan(final_steps))}/{len(seeds)} runs")
     plt.title(name)

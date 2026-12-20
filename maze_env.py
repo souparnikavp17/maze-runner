@@ -33,14 +33,14 @@ class MazeEnv:
 
         # hit the boundary or a wall: stay in place, small penalty
         if r < 0 or r >= self.n_rows or c < 0 or c >= self.n_cols or self.grid[r, c] == 1:
-            return self._to_state(self.pos), -5, False
+            return self._to_state(self.pos), self.wall_penalty, False
 
         self.pos = (r, c)
 
         if self.pos == self.goal:
-            return self._to_state(self.pos), 100, True
+            return self._to_state(self.pos), self.goal_reward, True
 
-        return self._to_state(self.pos), -1, False
+        return self._to_state(self.pos), self.step_penalty, False
 
     def _to_state(self, pos):
         return pos[0] * self.n_cols + pos[1]
