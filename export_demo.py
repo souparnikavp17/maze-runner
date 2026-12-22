@@ -27,5 +27,5 @@ with np.load("training_log.npz") as log:
               for key, values in log.items()}
 data = dict(grid=env.grid.flatten().tolist(), goal=env._to_state(env.goal),
             before=replay(False), after=replay(True), curves=curves)
-Path("site/dist/data.js").write_text("const run = " + json.dumps(data) + ";\n")
+Path("docs/data.js").write_text("const run = " + json.dumps(data) + ";\n")
 print(data["before"][-1], data["after"][-1])
